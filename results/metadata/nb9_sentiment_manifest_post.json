@@ -1,0 +1,102 @@
+{
+  "input": "nb8tfidf_action_post.pkl",
+  "n_documents": 36243,
+  "n_actors": 6,
+  "n_actions": 21,
+  "version": "v3_actor5_topic4",
+  "token_mode": "senti_kiwi",
+  "token_source": "text 원문 Kiwi 재토큰화",
+  "senti_tags": [
+    "IC",
+    "MAG",
+    "NNG",
+    "NNP",
+    "VA",
+    "VV",
+    "VX",
+    "XR"
+  ],
+  "restore_lemma": true,
+  "match_word_root": false,
+  "duplicate_policy": "mean",
+  "unique_sentiment_terms_per_document": true,
+  "medical_neutral_terms": [
+    "간호사",
+    "검사",
+    "병원",
+    "보호자",
+    "수술",
+    "요양병원",
+    "요양원",
+    "의료기관",
+    "의사",
+    "입원",
+    "재활",
+    "중환자실",
+    "진단",
+    "진료",
+    "처방",
+    "치료",
+    "퇴원",
+    "항암",
+    "환자"
+  ],
+  "ambiguous_neutral_terms": [
+    "걸리다",
+    "고치다",
+    "많다",
+    "모시다",
+    "쓰다",
+    "없다",
+    "이야기",
+    "있다",
+    "지다",
+    "질환",
+    "크다"
+  ],
+  "medication_terms_kept_for_context": [
+    "복용",
+    "복용약",
+    "약",
+    "약물",
+    "약봉투",
+    "처방약"
+  ],
+  "medication_problem_terms": [
+    "거부하다",
+    "까먹다",
+    "버리다",
+    "빼먹다",
+    "숨기다",
+    "잊다",
+    "중단하다",
+    "헷갈리다"
+  ],
+  "medication_painpoint_score": -2.0,
+  "medication_painpoint_documents": 592,
+  "mean_matches_per_doc": 6.27,
+  "importance_method": "50% global MinMax + 50% within-actor max-share",
+  "global_importance_weight": 0.5,
+  "within_actor_weight": 0.5,
+  "underserved_quantile": 0.75,
+  "underserved_threshold": 15.528,
+  "diagnostics": {
+    "spearman_n_vs_opportunity": 0.6805,
+    "spearman_n_vs_satisfaction": -0.6779,
+    "r2_importance_explains_opportunity": 0.8308,
+    "corr_document_length_vs_sentiment": 0.0512
+  },
+  "document_score_method": "mean",
+  "zero_match_policy": "exclude",
+  "matched_document_pct": 89.3221,
+  "satisfaction_center": "median of Action mean sentiment = 0",
+  "satisfaction_range": [
+    -10.0,
+    10.0
+  ],
+  "opportunity_formula": "Importance + max(Importance - Satisfaction, 0)",
+  "outputs": [
+    "nb9_cam_scores_post.csv",
+    "nb9_sentiment_documents_post.pkl"
+  ]
+}

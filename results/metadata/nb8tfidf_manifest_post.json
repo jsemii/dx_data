@@ -1,0 +1,38 @@
+{
+  "target": "post",
+  "input": "nb7tfidf_actor_post.pkl",
+  "n_docs": 36243,
+  "n_actors": 6,
+  "n_topics_per_actor": {
+    "0": 3,
+    "1": 3,
+    "2": 4,
+    "3": 3,
+    "4": 4,
+    "5": 4
+  },
+  "n_actions_total": 21,
+  "lda": {
+    "passes_search": 5,
+    "passes_final": 20,
+    "iterations": 50,
+    "topic_range": [
+      2,
+      9
+    ],
+    "coherence_topn": 5
+  },
+  "dictionary_filter": {
+    "no_below": 5,
+    "no_above": 0.5,
+    "min_token_len": 2,
+    "strip_zero_width": true
+  },
+  "seed": 20260906,
+  "deviation_from_course": {
+    "ldavis_mapping": "수동 if/elif → prepared_data.topic_order 로 자동 매칭",
+    "passes": "탐색 5 / 최종 20 (강의는 전 구간 20, 데이터가 커서 탐색만 낮춤)",
+    "dictionary_filter": "filter_extremes 추가 (강의에는 없음). 문서가 수천 건이라 희귀어 제거 필요",
+    "scope": "강의는 cluster0 하나, 여기서는 Actor 전체 순회"
+  }
+}

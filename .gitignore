@@ -1,0 +1,17 @@
+# 원본·중간 데이터 (게시글 원문 포함)
+/data/
+*.pkl
+*.joblib
+*.log
+
+# 비밀값·환경
+.env
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# 크롤러 실행 산출물 (로그인 세션 포함)
+chrome_profile/
+skipped_links.txt
+/1_crawling/**/*.csv

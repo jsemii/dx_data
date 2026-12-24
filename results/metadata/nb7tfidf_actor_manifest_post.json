@@ -1,0 +1,105 @@
+{
+  "target": "post",
+  "method": "TF-IDF + TruncatedSVD(100) + MiniBatchKMeans",
+  "n_docs": 36243,
+  "k": 6,
+  "vectorizer": {
+    "max_features": 5000,
+    "min_df": 5,
+    "max_df": 0.5,
+    "n_components": 100
+  },
+  "normalization": "L2 (Normalizer)",
+  "reason_not_doc2vec": "Doc2Vec 문서 벡터가 짧은 문서(중앙값 310자)에서 군집 구조를 형성하지 못함. PV-DM 첫 실행에서 한 군집에 99.8% 집중.",
+  "k_selection": {
+    "method": "AgglomerativeClustering(ward) + silhouette",
+    "sample_size": 10000,
+    "scores": [
+      {
+        "n_cluster": 2,
+        "score": 0.0427
+      },
+      {
+        "n_cluster": 3,
+        "score": 0.0261
+      },
+      {
+        "n_cluster": 4,
+        "score": 0.0268
+      },
+      {
+        "n_cluster": 5,
+        "score": 0.0241
+      },
+      {
+        "n_cluster": 6,
+        "score": 0.0237
+      },
+      {
+        "n_cluster": 7,
+        "score": 0.0284
+      },
+      {
+        "n_cluster": 8,
+        "score": 0.0296
+      },
+      {
+        "n_cluster": 9,
+        "score": 0.0297
+      },
+      {
+        "n_cluster": 10,
+        "score": 0.0282
+      },
+      {
+        "n_cluster": 11,
+        "score": 0.0301
+      },
+      {
+        "n_cluster": 12,
+        "score": 0.0312
+      },
+      {
+        "n_cluster": 13,
+        "score": 0.0287
+      },
+      {
+        "n_cluster": 14,
+        "score": 0.0283
+      },
+      {
+        "n_cluster": 15,
+        "score": 0.029
+      },
+      {
+        "n_cluster": 16,
+        "score": 0.0292
+      },
+      {
+        "n_cluster": 17,
+        "score": 0.0253
+      },
+      {
+        "n_cluster": 18,
+        "score": 0.0247
+      },
+      {
+        "n_cluster": 19,
+        "score": 0.0256
+      },
+      {
+        "n_cluster": 20,
+        "score": 0.0261
+      }
+    ]
+  },
+  "final_clustering": "MiniBatchKMeans",
+  "stopwords_n": 51,
+  "seed": 20260906,
+  "environment": "Google Colab (Python 3.12)",
+  "deviation_from_course": {
+    "tokenizer": "Okt → Kiwi (JVM 기반 Okt 는 27만 건 처리에 수 시간)",
+    "clustering": "Agglomerative 로 k 선정 후 MiniBatchKMeans 배정 (메모리 O(n²))",
+    "preprocessing": "노트북 0~6 에서 완료"
+  }
+}
